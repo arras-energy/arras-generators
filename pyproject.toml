@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["generators*"]
+
+[project]
+name = "arras-generators"
+version = "0.0.0"
+description = "Arras Energy GridLAB-D generators module"
+authors = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+maintainers = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*"
+keywords = ["github","python","arras","gridlabd","generators","solar","photovoltaic","inverter","battery","wind turbine","diesel generator","distributed generation"]
+license = "MIT"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    ]
+dynamic=["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/arras-energy/arras-generators"
+Documentation = "https://arras-energy.github.io/arras-generators"
+Repository = "https://github.com/arras-energy/arras-generators.git"
+Issues = "https://github.com/arras-energy/arras-generators/issues"
+
+# the gridlabd generators module (see arras.model.MODULE_ENTRY_POINTS)
+[project.entry-points."arras.modules"]
+generators = "generators:load"
+
+[tool.pytest.ini_options]
+testpaths = ["src/generators/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov)
+[tool.coverage.run]
+source_pkgs = ["generators"]
+omit = ["*/generators/_test/*", "*/generators/_validate/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["src/generators/","*/site-packages/generators/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1

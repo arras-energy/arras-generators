@@ -1,0 +1,6 @@
+# The Arras Energy GridLAB-D engine: the generators module uses its
+# classes, modules, runner, exceptions, and exit codes, and the private
+# property value helpers arras._values (arras decision 1.18); its inverters,
+# batteries, wind turbines, and diesel generators post their outputs to
+# arras's powerflow meters, and it uses powerflow's class test (decision 1.2)
+arras @ git+https://github.com/arras-energy/arras
