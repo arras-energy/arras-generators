@@ -18,5 +18,5 @@
 - [ ] The inverter modes of decision 13.6 and deltamode
 - [ ] Port `test_fqm_constant_pq` and put the four-quadrant meter back under node 645 once arras-energy/arras#72 and #65 are fixed
 - [ ] Port the autotests that need the CA-Chino weather file
-- [ ] Documentation: `__all__` in `src/generators/__init__.py` (unchanged from `arras`) leaves out `Battery`, `WindturbDg`, `DieselDg`, and the class modules, so pdoc publishes only the package page
+- [x] Documentation of every class: `__all__` in `src/generators/__init__.py` lists the five classes and their modules, so pdoc publishes a page for each (decision 1.5)
 - [ ] Raise test coverage of `battery.py` (46.5%; the legacy split-phase, temperature, and `CONSTANT_V` paths)
