@@ -72,6 +72,15 @@ def test_handlers_need_a_run():
     with pytest.raises(GeneratorsError):
         generators.init("s", 0)
 
+def test_public_api():
+    """Every class and its module is public (in `__all__`), so the
+    documentation has a page for each (decision 1.5)"""
+    for cls in generators.CLASSES:
+        assert cls.__name__ in generators.__all__
+        assert cls.__module__.split(".")[-1] in generators.__all__
+    for name in generators.__all__:
+        assert hasattr(generators, name), name
+
 @pytest.mark.parametrize("name", ["generators", "generators.inverter", "generators.solar", "generators.battery",
     "generators.windturb_dg", "generators.diesel_dg"])
 def test_doctests(name):

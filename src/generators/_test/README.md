@@ -38,7 +38,9 @@ Registration: `module generators;` registers `diesel_dg`, `windturb_dg`,
 `inverter`, `battery`, and `solar`, in gridlabd's order, with the 282, 65,
 163, 50, and 40 properties gridlabd publishes, in its order, with the
 `create()` defaults, and the module globals; the handlers need a run; the
-docstring examples of the package and its class modules, and the
+public names (`__all__`, which pdoc documents) include every class and
+its module; the docstring examples of the package and its class
+modules, and the
 examples of the repository's `README.md`, give the output shown
 (doctests).
 

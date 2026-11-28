@@ -148,7 +148,8 @@ GLOBALS: tuple[tuple[str,Any,str,dict[str,Any]],...] = (
 """Module globals as `(name, default, type, Globals.create() options)`, in
 gridlabd's order"""
 
-__all__ = ["GeneratorsError", "Inverter", "Solar", "load", "classes", "init", "presync", "sync", "postsync"]
+__all__ = ["GeneratorsError", "DieselDg", "WindturbDg", "Inverter", "Battery", "Solar", "load", "classes",
+    "init", "presync", "sync", "postsync", "CLASSES", "GLOBALS", "diesel_dg", "windturb_dg", "inverter", "battery", "solar"]
 
 def load(model:Any) -> None:
     """Load the module into a model (the `arras.modules` entry point that
