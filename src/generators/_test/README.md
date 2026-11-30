@@ -8,19 +8,21 @@ From the repository root:
 	pip install -e . pytest pytest-cov
 	pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
 	    "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
+	    "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
 	    "arras-tape @ git+https://github.com/arras-energy/arras-tape"
 	pytest --cov
 
 The package must be installed (editable or not), because `Model` finds the
 module through the `arras.modules` entry point in `pyproject.toml`. The
-ported autotests load the `assert`, `climate`, and `tape` modules, so
-`arras-assert`, `arras-climate`, and `arras-tape` must be installed
-(decision 1.3); `--no-deps` keeps the installed `arras`. The repository's
-`conftest.py` turns `arras` module installs off, so the tests install
-nothing. The tests use no network and no credentials, and finish in about
-80 seconds: about 40 for the tests of the classes and the autotests (12
-of them for the year-long `test_solar_climate_default_playerval.glm`), and
-about 40 for the validation test, which runs every autotest again.
+ported autotests load the `assert`, `climate`, `powerflow`, and `tape`
+modules, so `arras-assert`, `arras-climate`, `arras-powerflow`, and
+`arras-tape` must be installed (decision 1.3); `--no-deps` keeps the
+installed `arras`. The repository's `conftest.py` turns `arras` module
+installs off, so the tests install nothing. The tests use no network and
+no credentials, and finish in about 80 seconds: about 40 for the tests of
+the classes and the autotests (12 of them for the year-long
+`test_solar_climate_default_playerval.glm`), and about 40 for the
+validation test, which runs every autotest again.
 
 `conftest.py` runs each test in an empty temporary folder with empty
 `arras.oclass.Class.registry` and `arras.module.Module.registry`, puts the
