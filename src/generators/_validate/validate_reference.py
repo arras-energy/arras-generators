@@ -16,7 +16,7 @@ Two kinds of reference (decision 1.6), both written by gridlabd (master
    objects, within each assert's own `within` (decision 13.8).
 
 Run it from the repository root, with the package, `arras-assert`,
-`arras-climate`, and `arras-tape` installed:
+`arras-climate`, `arras-powerflow`, and `arras-tape` installed:
 
     python3 src/generators/_validate/validate_reference.py [CASE ...]
 
