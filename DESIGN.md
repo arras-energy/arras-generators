@@ -203,11 +203,6 @@ from gridlabd's references (1.6).
 
 ## Known issues to handle
 
-- Until arras-energy/arras#102, which removes `src/generators/`, is
-  merged, `arras` `main` also has a `generators` package and entry point;
-  an environment with both installed imports whichever comes first on
-  the path. This repository's CI, which installs `arras` from `main`, is
-  not meaningful until then.
 - The package imports the private `arras._values` (1.1) and
   `powerflow._common.isa()` (1.2); `arras` and `arras-powerflow` check a
   change to them against this repository's tests by hand before merging
