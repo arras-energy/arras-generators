@@ -112,8 +112,8 @@ autotest's 5 W (`arras` solves FBS with NR, `arras` decision 12.4).
   and `windturb_dg` with a climate object. No gridlabd reference covers
   `battery` (the tests check it against the formulas of `battery.cpp`).
 - The four-quadrant autotests' meter is connected by a link instead of
-  being a child of node 645 (arras-energy/arras#65), and
-  `test_fqm_constant_pq` is not ported (arras-energy/arras#72); see
+  being a child of node 645 (arras-energy/arras-powerflow#1), and
+  `test_fqm_constant_pq` is not ported (arras-energy/arras-powerflow#2); see
   `../_test/data/README.md`.
 - The autotests that need the CA-Chino weather file, and those of classes
   and modes not ported yet, are not ported, so they are not validated.
