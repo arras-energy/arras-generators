@@ -36,8 +36,10 @@ outputs posted to the parent meters, and error and warning lines.
 Depends on `arras` (`arras-energy/arras`): the public modules
 `arras.module`, `oclass`, `runner`, `exceptions`, `exitcodes`, the
 private `arras._values` (property value helpers) kept for the module
-packages, and `powerflow._common.isa()` for objects of `powerflow`
-classes.
+packages. For objects of `powerflow` classes it uses
+`powerflow._common.isa()` from `arras-powerflow`
+(`arras-energy/arras-powerflow`), which `arras` installs for the models
+that load `powerflow`.
 
 ## Core conventions
 
@@ -97,10 +99,11 @@ weekly, because `arras` `main` changes without a push here.
   open question 13. The inverter modes of 13.6 and deltamode are not
   ported.
 - A child meter measures its parent node's whole load
-  (arras-energy/arras#65), so the four-quadrant autotests connect their
-  meter with a link; `test_fqm_constant_pq` is not ported because its
-  feeder does not converge in `arras` NR (arras-energy/arras#72). Both
-  are `powerflow` defects, fixed in `arras`.
+  (arras-energy/arras-powerflow#1), so the four-quadrant autotests connect
+  their meter with a link; `test_fqm_constant_pq` is not ported because
+  its feeder does not converge in `powerflow`'s NR
+  (arras-energy/arras-powerflow#2). Both are `powerflow` defects, to be
+  fixed in `arras-powerflow`.
 - gridlabd quirks kept on purpose (13.5): complex comparisons by
   magnitude, `TWO_PULSE` as `PWM`, the static-weather cosine of degrees,
   `wind_speed` units, `P_Out` in watts, unit loss factors.
@@ -127,6 +130,7 @@ weekly, because `arras` `main` changes without a push here.
   and its example output, the package docstring, the README, `DESIGN.md`,
   and, if values move, the validation results in `_validate/README.md`.
 - Update `MANIFEST.md` when adding, moving, or deleting files.
-- A change that needs a change in `arras` (the value helpers,
-  `powerflow`'s meter accumulators or `isa()`) goes to `arras` first; this
-  repository's CI uses `arras` `main`.
+- A change that needs a change in `arras` (the value helpers) goes to
+  `arras` first, and one that needs a change in `powerflow` (its meter
+  accumulators or `isa()`) goes to `arras-powerflow` first; this
+  repository's CI uses `arras` `main` and `arras-powerflow` `main`.
