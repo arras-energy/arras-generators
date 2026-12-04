@@ -42,8 +42,8 @@ Depends on `arras` (`arras-energy/arras`): the public modules
 private `arras._values` (property value helpers) kept for the module
 packages. For objects of `powerflow` classes it uses
 `powerflow._common.isa()` from `arras-powerflow`
-(`arras-energy/arras-powerflow`), which `arras` installs for the models
-that load `powerflow`.
+(`arras-energy/arras-powerflow`), and for climate objects `climate` from
+`arras-climate`; both are listed in `requirements.txt` (decision 1.2).
 
 ## Core conventions
 
